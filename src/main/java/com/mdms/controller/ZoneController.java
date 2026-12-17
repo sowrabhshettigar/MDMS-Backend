@@ -1,7 +1,10 @@
 package com.mdms.controller;
 
-import com.mdms.entity.Zone;
+import com.mdms.dto.ZoneRequest;
+import com.mdms.dto.ZoneResponse;
 import com.mdms.service.ZoneService;
+
+import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,20 +23,44 @@ public class ZoneController {
     }
 
     @PostMapping
-    public ResponseEntity<Zone> createZone(@RequestBody Zone zone) {
+    public ResponseEntity<ZoneResponse> createZone(
+            @Valid @RequestBody ZoneRequest request) {
 
-        Zone savedZone = zoneService.createZone(zone);
+        ZoneResponse response = zoneService.createZone(request);
 
-        return ResponseEntity
-                .status(HttpStatus.CREATED)
-                .body(savedZone);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @GetMapping
-    public ResponseEntity<List<Zone>> getAllZones() {
+    public ResponseEntity<List<ZoneResponse>> getAllZones() {
 
-        List<Zone> zones = zoneService.getAllZones();
-
-        return ResponseEntity.ok(zones);
+        return ResponseEntity.ok(zoneService.getAllZones());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ZoneResponse> getZoneById(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(zoneService.getZoneById(id));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ZoneResponse> updateZone(
+            @PathVariable Long id,
+            @Valid @RequestBody ZoneRequest request) {
+
+        ZoneResponse response = zoneService.updateZone(id, request);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @PatchMapping("/{id}/deactivate")
+    public ResponseEntity<ZoneResponse> deactivateZone(
+            @PathVariable Long id) {
+
+        ZoneResponse response = zoneService.deactivateZone(id);
+
+        return ResponseEntity.ok(response);
+    }
+
 }
