@@ -43,13 +43,21 @@ public class GlobalExceptionHandler {
                                 .body(error);
         }
 
-        //gives 409 conflict for duplicate emails
+        // gives 409 conflict for duplicate emails
         @ExceptionHandler(EmailAlreadyExistsException.class)
         public ResponseEntity<Map<String, String>> handleDuplicateEmail(
                         EmailAlreadyExistsException exception) {
 
                 return ResponseEntity
                                 .status(HttpStatus.CONFLICT)
+                                .body(Map.of("message", exception.getMessage()));
+        }
+
+        @ExceptionHandler(IllegalArgumentException.class)
+        public ResponseEntity<Map<String, String>> handleIllegalArgument(
+                        IllegalArgumentException exception) {
+
+                return ResponseEntity.badRequest()
                                 .body(Map.of("message", exception.getMessage()));
         }
 }
